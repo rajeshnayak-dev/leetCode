@@ -6,14 +6,13 @@ class Solution {
         }
 
         int max = sum;
-        int low = k - 1, high = cardPoints.length - 1;
-        while(low >= 0){
-            sum += cardPoints[high];
-            sum -= cardPoints[low];
+        int left = k - 1, right = cardPoints.length - 1;
+        while(left >= 0){
+            sum += cardPoints[right];
+            sum -= cardPoints[left];
 
             max = Math.max(max, sum);
-
-            low--; high--;
+            left--; right--;
         }
 
         return max;
